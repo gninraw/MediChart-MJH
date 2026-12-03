@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MediChart EMR 연동 자료 — 명지병원</title>
+<link rel="icon" href="medichart-icon.png">
+<style>
+:root{--bg:#F5F7F6;--surface:#fff;--ink:#16211E;--muted:#5B6A64;--accent:#0F766E;--accent-ink:#0B5A53;
+--accent-soft:#DEEBE8;--rule:#E0E7E4;--rule-strong:#C8D5D0;--code-bg:#F0F3F2;--code-ink:#1F3A34}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+background:var(--bg);color:var(--ink);margin:0;line-height:1.8;word-break:keep-all;overflow-wrap:break-word;font-size:15px}
+.wrap{max-width:1000px;margin:0 auto;padding:44px 24px 100px}
+
+header.doc{background:var(--surface);border:1px solid var(--rule-strong);border-radius:14px;
+padding:30px 36px;margin-bottom:26px}
+header.doc .kicker{color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.06em;margin-bottom:8px;
+font-family:"SF Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere}
+header.doc h1{font-size:1.6rem;margin:0;line-height:1.4}
+
+h2{font-size:1.18rem;margin:44px 0 14px;padding:10px 0 10px 16px;border-left:5px solid var(--accent);
+background:var(--surface);border-radius:0 8px 8px 0}
+h3{font-size:1.03rem;margin:28px 0 10px;color:var(--accent-ink)}
+h4{font-size:.94rem;margin:20px 0 6px;color:var(--accent-ink)}
+p{margin:10px 0}
+a{color:var(--accent-ink)}
+ul,ol{padding-left:24px}
+li{margin:5px 0}
+li>ul,li>ol{margin:4px 0}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:.86rem;background:var(--surface)}
+table.wide{min-width:720px}
+th,td{border:1px solid var(--rule-strong);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+
+code{background:var(--code-bg);color:var(--code-ink);padding:2px 6px;border-radius:5px;font-size:.86em;
+font-family:"SF Mono",Menlo,Consolas,monospace;overflow-wrap:break-word;word-break:normal}
+a code{color:inherit}
+pre{background:var(--code-bg);color:var(--code-ink);border:1px solid var(--rule-strong);border-radius:9px;
+padding:14px 16px;overflow-x:auto;font-size:.81rem;line-height:1.62;
+font-family:"SF Mono",Menlo,Consolas,monospace;margin:12px 0}
+pre code{background:none;padding:0;font-size:1em;word-break:normal;overflow-wrap:normal}
+
+@media (max-width:640px){
+.wrap{padding:24px 16px 60px}
+header.doc{padding:22px 18px}
+header.doc h1{font-size:1.35rem}
+table{font-size:.8rem}
+th,td{padding:8px 7px}
+}
+.hero{background:var(--surface);border:1px solid var(--rule-strong);border-radius:14px;padding:34px 36px;margin-bottom:26px}
+.hero .kicker{color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.06em;margin-bottom:8px}
+.hero h1{font-size:1.75rem;margin:0 0 10px;line-height:1.35}
+.hero p{color:var(--muted);margin:6px 0 0}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-weight:700}
+.brand img{width:30px;height:30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:var(--surface);color:var(--accent-ink)}
+.meta{font-size:.82rem;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
+.note{background:#FFF8E6;border:1px solid #E7C873;border-radius:9px;padding:12px 16px;margin:14px 0}
+.ok{background:var(--accent-soft);border:1px solid var(--rule-strong);border-radius:9px;padding:12px 16px;margin:14px 0}
+figure{margin:16px 0}figure img{max-width:100%;border:1px solid var(--rule-strong);border-radius:9px}
+figcaption{color:var(--muted);font-size:.84rem;margin-top:6px}
+footer{margin-top:50px;color:var(--muted);font-size:.84rem;border-top:1px solid var(--rule);padding-top:16px}
+@media (max-width:640px){.hero{padding:24px 18px}.hero h1{font-size:1.4rem}}
+</style>
+</head>
+<body><div class="wrap">
+
+<section class="hero">
+<div class="brand"><img src="medichart-icon.png" alt=""><span>MediChart</span></div>
+<div class="kicker">명지병원 · PowerBuilder · v1.0</div>
+<h1>MediChart EMR 연동 자료</h1>
+<p>EMR 에서 처방을 MediChart 로 보내고, 분석 결과 화면을 브라우저 새 창으로 여는 PowerBuilder 라이브러리와 데모입니다.</p>
+<div class="actions">
+<a class="btn primary" href="downloads/MediChart-MJH-v1.0.zip">연동 자료 내려받기 (v1.0 · 191 KB)</a>
+<a class="btn ghost" href="guide.html">개발 가이드 보기</a>
+</div>
+<div class="meta">MediChart-MJH-v1.0.zip · 2026-12-04 · SHA-256 <code>fdda50008d02faadd4ba5f129597305d74ce978c1628a8f78d843d409bbf4167</code> · <a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a></div>
+</section>
+
+<h2 id="sec-1">무엇이 들어 있나요</h2>
+<div class="tbl"><table><thead><tr><th>폴더 · 파일</th><th>내용</th></tr></thead><tbody>
+<tr><td><code>Lib/</code></td><td>EMR 의 PBL 로 가져오실 라이브러리 소스 4개. 전송, 응답 읽기, 결과 화면 열기를 맡습니다.</td></tr>
+<tr><td><code>Demo/</code></td><td>데모 소스 4개. <code>n_emr_sample</code> 의 <code>of_query</code> 를 병원 처방 조회로 바꾸시면 됩니다.</td></tr>
+<tr><td><code>Bin/</code></td><td>데모를 빌드한 실행 파일 <code>medichart_mjh.exe</code> 와 설정 예시 <code>medichart.ini</code></td></tr>
+<tr><td><code>samples/</code></td><td>보내야 하는 JSON 의 기준 예시 2개</td></tr>
+<tr><td>개발 가이드 · <code>읽어보세요.txt</code></td><td>가져오기, 호출 방법, 요청 항목, 응답과 오류, 문제 해결</td></tr>
+</tbody></table></div>
+
+<h2 id="sec-2">데모 화면</h2>
+<figure><img src="demo-screen.png" alt="MediChart 연동 데모 화면" width="666" height="604"><figcaption>보낸 JSON 과 받은 JSON 이 기록에 남고, 줄 앞의 + 와 - 로 접고 폅니다.</figcaption></figure>
+<ol>
+<li><strong>JSON 보기</strong> — 서버로 보내지 않고, 보낼 JSON 만 보여 줍니다.</li>
+<li><strong>보내고 결과 열기</strong> — 서버로 보내고, 분석 결과 화면을 브라우저 새 창으로 엽니다.</li>
+<li><strong>결과 다시 열기</strong> — 결과 화면 종류를 바꿔 같은 처방을 다시 엽니다.</li>
+</ol>
+
+<h2 id="sec-3">빠른 시작</h2>
+<ol>
+<li>연동 자료를 내려받아 압축을 풉니다.</li>
+<li><a href="guide.html#sec-3">개발 가이드 3장</a>의 순서대로 <code>Lib</code> 과 <code>Demo</code> 의 소스를 PBL 로 가져와 빌드합니다.</li>
+<li>데모에서 <strong>JSON 보기</strong> 로 내용을 확인하고 <strong>보내고 결과 열기</strong> 로 서버 연결을 확인합니다.</li>
+<li><code>n_emr_sample</code> 을 병원 처방 조회로 바꿉니다. 방법은 아래 <a href="#sec-4">연동 코드 설명</a>에 있습니다.</li>
+</ol>
+<div class="note"><strong>실행 파일을 바로 실행하실 때</strong><br><code>Bin/medichart_mjh.exe</code> 는 PowerBuilder 2022 R3 로 빌드했습니다. PowerBuilder Runtime 2022 R3 (22.2.0.3487)이 설치된 PC 에서 실행됩니다. 2021 Runtime 만 있는 PC 에서는 소스를 가져와 빌드해 주십시오. Windows 가 보안 경고를 띄우면 받은 zip 의 <strong>속성 › 차단 해제</strong> 를 선택하고 다시 압축을 풀어 주십시오.</div>
+
+<h2 id="sec-4">연동 코드 설명</h2>
+<p>데모의 코드가 하는 일을 순서대로 설명합니다. 병원에서 고치실 곳은 <strong>2. 처방을 요청으로 옮기기</strong> 한 곳입니다. 항목별 상세는 <a href="guide.html#sec-5">개발 가이드 5장</a>에 있습니다.</p>
+
+<h3>1. 라이브러리 가져오기</h3>
+<ol>
+<li><code>Lib</code> 폴더의 소스 4개를 EMR 의 PBL 로 가져옵니다. 구조체 3개를 먼저, <code>n_medichart_client</code> 를 나중에 가져옵니다.</li>
+<li><code>Demo/n_emr_sample.sru</code> 를 참고하여 처방 조회 객체를 만듭니다.</li>
+<li>따로 배포할 DLL 은 없습니다. PowerBuilder 내장 객체만 씁니다.</li>
+</ol>
+<div class="tbl"><table><thead><tr><th>객체</th><th>역할</th></tr></thead><tbody>
+<tr><td><code>str_medichart_request</code></td><td>요청 1건. 환자 정보와 약 목록 3개(당일약 · 보유약 · 지참약)</td></tr>
+<tr><td><code>str_medichart_drug</code></td><td>약 1건. 코드 · 이름 · 용량 · 처방일자 등</td></tr>
+<tr><td><code>str_medichart_response</code></td><td>응답 1건. 성공 여부 · <code>resultcode</code> · <code>seq</code></td></tr>
+<tr><td><code>n_medichart_client</code></td><td>전송, 응답 읽기, 결과 화면 열기</td></tr>
+</tbody></table></div>
+
+<h3>2. 처방을 요청으로 옮기기 <span style="color:#B45309;font-size:.82em">변경 필수</span></h3>
+<p><code>n_emr_sample</code> 의 <code>of_query</code> 안을 병원 처방 조회로 바꿔 주십시오. 데모는 DB 없이 돌도록 코드에 적힌 샘플을 돌려줍니다. 당일약 · 보유약 · 지참약을 각각의 목록에 넣으며, 보유약 · 지참약이 없으면 그 부분은 생략하셔도 됩니다.</p>
+<pre><code>public function boolean of_query (string as_patient_no, ref str_medichart_request astr_req)
+
+str_medichart_request lstr_new
+str_medichart_drug lstr_drug, lstr_empty
+datastore lds_rx
+long ll_row, ll_rows
+
+astr_req = lstr_new                      // 이전 내용을 지웁니다. 세 목록도 함께 비워집니다
+
+// 환자 정보
+astr_req.userid        = gs_user_id      // 사용자 식별자. 병원에서 사용자별로 부여 (4항)
+astr_req.departments   = &quot;IM&quot;            // 진료과 코드
+astr_req.patientcode   = as_patient_no   // 환자 등록번호
+astr_req.patientgender = &quot;M&quot;             // &quot;M&quot; 또는 &quot;F&quot;
+astr_req.patientage    = 876             // 개월 수 (73세 = 876)
+astr_req.admission     = 0               // 0 외래, 1 입원
+
+// ① 당일약 - 이번 진료의 처방 (건수만큼 반복)
+lds_rx = create datastore
+lds_rx.DataObject = &quot;d_rx_today&quot;         // 병원의 처방 조회 DataWindow
+lds_rx.SetTransObject(SQLCA)
+ll_rows = lds_rx.Retrieve(as_patient_no)
+for ll_row = 1 to ll_rows
+	lstr_drug = lstr_empty               // 약 1건을 비우고 시작합니다
+	lstr_drug.kdcode           = lds_rx.GetItemString(ll_row, &quot;edi_code&quot;)      // 필수
+	lstr_drug.atccode          = lds_rx.GetItemString(ll_row, &quot;atc_code&quot;)
+	lstr_drug.korprodname      = lds_rx.GetItemString(ll_row, &quot;drug_name_kor&quot;)
+	lstr_drug.engprodname      = lds_rx.GetItemString(ll_row, &quot;drug_name_eng&quot;)
+	lstr_drug.dosage           = String(lds_rx.GetItemNumber(ll_row, &quot;dose&quot;))
+	lstr_drug.dosageunit       = lds_rx.GetItemString(ll_row, &quot;dose_unit&quot;)
+	lstr_drug.frequency        = String(lds_rx.GetItemNumber(ll_row, &quot;freq&quot;))
+	lstr_drug.duration         = String(lds_rx.GetItemNumber(ll_row, &quot;days&quot;))
+	lstr_drug.prescriptiondate = String(lds_rx.GetItemDate(ll_row, &quot;order_date&quot;), &quot;yyyymmdd&quot;)
+	astr_req.contents[ll_row] = lstr_drug
+next
+
+// ② 보유약 - 귀원 다른 진료과 처방으로 복용 중인 약
+lds_rx.DataObject = &quot;d_rx_other_depart&quot;
+lds_rx.SetTransObject(SQLCA)
+ll_rows = lds_rx.Retrieve(as_patient_no)
+for ll_row = 1 to ll_rows
+	lstr_drug = lstr_empty
+	lstr_drug.kdcode           = lds_rx.GetItemString(ll_row, &quot;edi_code&quot;)      // 필수
+	lstr_drug.korprodname      = lds_rx.GetItemString(ll_row, &quot;drug_name_kor&quot;)
+	lstr_drug.duration         = String(lds_rx.GetItemNumber(ll_row, &quot;days&quot;))  // 복용 중인지 판단에 사용
+	lstr_drug.prescriptiondate = String(lds_rx.GetItemDate(ll_row, &quot;order_date&quot;), &quot;yyyymmdd&quot;)
+	lstr_drug.departments      = lds_rx.GetItemString(ll_row, &quot;dept_code&quot;)     // 처방 진료과 (보유약만)
+	// ... 나머지 항목은 당일약과 같습니다
+	astr_req.contents_other_depart[ll_row] = lstr_drug
+next
+
+// ③ 지참약 - 환자가 다른 의료기관에서 처방받아 가져온 약
+lds_rx.DataObject = &quot;d_rx_outside&quot;
+lds_rx.SetTransObject(SQLCA)
+ll_rows = lds_rx.Retrieve(as_patient_no)
+for ll_row = 1 to ll_rows
+	lstr_drug = lstr_empty
+	lstr_drug.kdcode           = lds_rx.GetItemString(ll_row, &quot;edi_code&quot;)      // 없으면 빈 값
+	lstr_drug.korprodname      = lds_rx.GetItemString(ll_row, &quot;drug_name_kor&quot;)
+	lstr_drug.duration         = String(lds_rx.GetItemNumber(ll_row, &quot;days&quot;))
+	lstr_drug.prescriptiondate = String(lds_rx.GetItemDate(ll_row, &quot;order_date&quot;), &quot;yyyymmdd&quot;)
+	// lstr_drug.engingname    = ...     // 영문 성분명 (선택)
+	astr_req.contents_outside[ll_row] = lstr_drug
+next
+
+destroy lds_rx
+return true</code></pre>
+<p>DataWindow 이름과 컬럼 이름은 예시입니다. 병원의 것으로 바꿔 주십시오.</p>
+<div class="note"><strong>주의 사항</strong>
+<ul>
+<li><code>userid</code> 는 필수입니다. 비어 있으면 보내지 않고 이유를 돌려줍니다. 서버는 결과 코드 3002 로 회신합니다.</li>
+<li><code>patientage</code> 는 <strong>개월 수</strong>입니다. 73세는 876 입니다. 65세 이상 주의 약물 판정에 사용됩니다.</li>
+<li><code>kdcode</code>(EDI 코드)는 당일약 · 보유약에 필수입니다. 병원 자체 약품코드를 넣으면 성분을 찾지 못합니다.</li>
+<li>보유약 · 지참약의 <code>prescriptiondate</code>(YYYYMMDD)와 <code>duration</code>(총 투약일수)은 서버가 복용 중인 약인지 판단하는 데 씁니다. 처방일에 투약일수를 더한 날이 오늘보다 앞이면 결과에서 뺍니다. 두 값이 없으면 기간이 지난 약도 계속 표시됩니다.</li>
+<li>지참약에 EDI 코드가 없으면 <code>kdcode</code> 를 비워 두시고 <code>korprodname</code> 과 <code>prescriptiondate</code> 를 넣어 주십시오. 영문 성분명 <code>engingname</code> 을 함께 보내시면 성분 확인에 사용합니다.</li>
+<li>입원 환자는 <code>admission</code> 을 1 로 보냅니다. 입원은 당일약이 1건 이상 있어야 하며, <strong>결과 화면과 분석은 당일약만으로 이루어집니다.</strong></li>
+<li>숫자 항목도 문자열로 넣습니다(<code>String(값)</code>). DB 값이 null 이어도 라이브러리가 빈 문자열로 바꿔 보냅니다.</li>
+</ul></div>
+
+<h3>3. 보내고 결과 화면 열기</h3>
+<p>추가 설정 없이 아래 코드로 전송하고 결과 화면을 엽니다. 데모 화면의 <strong>보내고 결과 열기</strong> 버튼이 하는 일과 같습니다.</p>
+<pre><code>n_medichart_client lnv_client
+n_emr_sample lnv_emr
+str_medichart_request lstr_req
+str_medichart_response lstr_res
+
+lnv_client = create n_medichart_client
+lnv_emr = create n_emr_sample
+
+// 서버 주소를 설정 파일에서 읽습니다. 파일이 없으면 개발 서버 주소로 새로 만듭니다
+lnv_client.of_load_config(GetCurrentDirectory() + &quot;\medichart.ini&quot;)
+
+if lnv_emr.of_query(ls_patient_no, lstr_req) then
+	if lnv_client.of_send(lstr_req, lstr_res) then
+		lnv_client.of_open_result(lstr_res, &quot;interaction&quot;)   // 결과 화면을 브라우저 새 창으로
+	else
+		MessageBox(&quot;MediChart&quot;, lnv_client.is_last_error)    // 실패 이유 (한글)
+	end if
+end if
+
+destroy lnv_emr
+destroy lnv_client</code></pre>
+<div class="tbl"><table><thead><tr><th>단계</th><th>하는 일</th><th>실패하면</th></tr></thead><tbody>
+<tr><td><code>of_load_config</code></td><td><code>medichart.ini</code> 에서 서버 주소와 대기 시간을 읽습니다</td><td>파일이 없으면 기본값으로 새로 만듭니다</td></tr>
+<tr><td><code>of_query</code></td><td>처방을 요청 구조체에 채웁니다 (2항)</td><td>병원 코드에서 처리합니다</td></tr>
+<tr><td><code>of_send</code></td><td>규격 확인 → JSON 만들기 → HTTPS 전송 → 응답 읽기</td><td><code>false</code> 를 돌려주고 <code>is_last_error</code> 에 이유가 들어갑니다</td></tr>
+<tr><td><code>of_open_result</code></td><td>응답의 <code>userid</code> 와 <code>seq</code> 로 주소를 만들어 브라우저를 엽니다</td><td><code>false</code> 와 <code>is_last_error</code></td></tr>
+</tbody></table></div>
+<p>설정 파일은 실행 파일과 같은 폴더에 둡니다. 운영으로 바꾸실 때는 주소만 고치시면 됩니다.</p>
+<pre><code>[MediChart]
+ServerUrl=https://mjh-devel.medi-chart.co.kr
+Timeout=30</code></pre>
+
+<h3>4. 사용자 식별자 부여 <span style="color:#B45309;font-size:.82em">필수</span></h3>
+<p><code>userid</code> 는 처방을 전송한 진료 사용자를 구분하는 값입니다. 서버는 이 값으로 전송 기록과 사용자별 사용 현황을 관리하며, 결과 화면도 <code>userid</code> 와 <code>seq</code> 조합으로 조회합니다.</p>
+<div class="tbl"><table><thead><tr><th>항목</th><th>규칙</th></tr></thead><tbody>
+<tr><td>부여 단위</td><td>진료 사용자(의사 등) 1인당 1개</td></tr>
+<tr><td>고유성</td><td>병원 안에서 중복되지 않게 해 주십시오</td></tr>
+<tr><td>병원 접두어</td><td>붙이지 않으셔도 됩니다. 병원 구분은 서버 주소로 이루어집니다</td></tr>
+<tr><td>사용 가능 문자</td><td>영문 대소문자, 숫자, 하이픈(-), 밑줄(_). 결과 화면 주소에 그대로 들어가므로 한글, 공백, &amp; # + 등은 쓸 수 없습니다</td></tr>
+<tr><td>길이</td><td>255자 이하</td></tr>
+<tr><td>변경</td><td>한 번 부여한 값은 계속 사용해 주십시오. 값이 바뀌면 그 사용자의 기존 기록 · 통계와 이어지지 않습니다</td></tr>
+<tr><td>예시</td><td>사번, 사용자 ID 등. 개인 식별 정보 노출이 우려되시면 병원 내부 사용자 번호를 쓰십시오</td></tr>
+</tbody></table></div>
+<p>환자 등록번호 <code>patientcode</code> 도 같은 글자 규칙을 따릅니다. 라이브러리의 <code>of_is_identifier</code> 가 이 규칙을 확인합니다.</p>
+
+<h3>5. 결과 화면 열기</h3>
+<p><code>of_open_result</code> 는 서버가 돌려준 <code>userid</code> 와 <code>seq</code> 로 주소를 만들어 기본 브라우저의 새 창으로 엽니다. 서버가 다른 도메인의 화면 안에 끼워 넣는 것을 막으므로 EMR 화면 안에 넣지 않습니다.</p>
+<pre><code>&lt;서버 주소&gt;/medicharts?userId=&lt;userId&gt;&amp;seq=&lt;seq&gt;&amp;type=&lt;결과 화면 종류&gt;
+예) https://mjh.medi-chart.co.kr/medicharts?userId=D0001&amp;seq=25&amp;type=interaction</code></pre>
+<p>결과 화면 종류는 <code>interaction</code> 을 권장합니다. 어느 화면으로 여시더라도 결과 화면 위쪽 메뉴에서 다른 화면으로 옮겨 가실 수 있습니다.</p>
+<div class="tbl"><table><thead><tr><th>값</th><th>처음 열리는 화면</th></tr></thead><tbody>
+<tr><td><code>interaction</code> <strong>권장</strong></td><td>약물 상호작용</td></tr>
+<tr><td><code>pregnancy</code></td><td>임신 중 안전성</td></tr>
+<tr><td><code>lactation</code></td><td>수유 중 안전성</td></tr>
+<tr><td><code>hepatic_dosing</code></td><td>간기능 용량 조절</td></tr>
+<tr><td><code>renal_2_dosing</code></td><td>신기능 용량 조절</td></tr>
+<tr><td><code>adverse_reaction</code></td><td>이상반응</td></tr>
+<tr><td><code>old_beer_65</code></td><td>고령자 주의 약물</td></tr>
+<tr><td><code>genetic</code></td><td>유전자 기반 약물 정보</td></tr>
+<tr><td><code>prescription</code></td><td>처방 내역</td></tr>
+</tbody></table></div>
+
+<h3>6. 라이브러리 안에서 일어나는 일</h3>
+<p><code>n_medichart_client</code> 는 고치지 않고 쓰시면 됩니다. 안에서 부르는 순서는 아래와 같습니다.</p>
+<pre><code>of_send
+ ├ of_validate         보내기 전 규격 확인. 문제가 있으면 서버로 보내지 않고 이유를 돌려줍니다
+ ├ of_build_json       구조체 → JSON 문자열 (JSONGenerator)
+ │   └ of_add_drugs    약 목록 하나를 JSON 배열로. 세 목록에 한 번씩 부릅니다
+ ├ HTTPClient          POST /medicharts · Content-Type: application/json; charset=utf-8
+ └ of_parse_response   JSON → 응답 구조체 (JSONParser)
+
+of_open_result
+ ├ of_result_url       결과 화면 주소 만들기
+ └ of_open_url         기본 브라우저 새 창으로 열기 (ShellExecuteW)</code></pre>
+<ul>
+<li>세 목록은 비어 있어도 <code>[]</code> 로 항상 보냅니다. 약 1건의 문자열 19개도 값이 없으면 <code>""</code> 로 항상 넣습니다.</li>
+<li>HTTPS(443) 전용입니다. 주소가 <code>https://</code> 로 시작하지 않으면 보내지 않습니다.</li>
+<li>한글은 UTF-8 로 보냅니다. EMR 쪽에서 인코딩을 바꾸실 필요가 없습니다.</li>
+<li>문제를 살피실 때는 <code>is_last_request</code>(보낸 JSON) · <code>is_last_response</code>(받은 원본) · <code>il_last_http_status</code> 를 보십시오. 데모의 기록 칸이 이 값을 보여 줍니다.</li>
+<li><code>of_pretty_json</code> 은 JSON 을 줄을 나눠 읽기 좋게 만듭니다. 화면과 로그용이며 보내는 내용은 바뀌지 않습니다.</li>
+</ul>
+
+<h3>7. 실패했을 때</h3>
+<div class="tbl"><table><thead><tr><th><code>is_last_error</code> 의 내용</th><th>원인과 조치</th></tr></thead><tbody>
+<tr><td>userId 가 비어 있습니다 등 규격 문구</td><td>보내기 전에 걸러진 것입니다. 문구가 가리키는 항목을 채워 주십시오</td></tr>
+<tr><td>서버 주소는 https:// 로 시작해야 합니다</td><td><code>medichart.ini</code> 의 <code>ServerUrl</code> 을 확인해 주십시오</td></tr>
+<tr><td>서버를 찾지 못했거나 연결하지 못했습니다 (SendRequest -1)</td><td>서버 주소가 틀렸거나 PC 가 그 주소를 찾지 못합니다</td></tr>
+<tr><td>네트워크에 연결할 수 없습니다 (SendRequest -3)</td><td>방화벽에서 443 포트를 열어 주십시오</td></tr>
+<tr><td>서버 인증서를 확인하지 못했습니다 (SendRequest -7 ~ -15)</td><td>PC 의 날짜와 루트 인증서를 확인해 주십시오</td></tr>
+<tr><td>JSON 이 아닌 응답 · HTTP 404</td><td>서버 주소 뒤에 다른 경로가 붙어 있습니다</td></tr>
+<tr><td>서버가 요청을 받지 않았습니다. resultCode 3002</td><td>필수 항목 누락입니다. 데모의 <strong>JSON 보기</strong> 로 실제 보낸 내용을 확인해 주십시오</td></tr>
+</tbody></table></div>
+
+<h2 id="sec-5">서버 주소</h2>
+<div class="tbl"><table><thead><tr><th></th><th>주소</th><th>용도</th></tr></thead><tbody>
+<tr><td>개발</td><td><code>https://mjh-devel.medi-chart.co.kr</code></td><td>연동 개발과 시험</td></tr>
+<tr><td>운영</td><td><code>https://mjh.medi-chart.co.kr</code></td><td>실제 진료</td></tr>
+</tbody></table></div>
+<p>EMR PC 에서 위 주소의 443 포트(HTTPS)로 나가는 통신이 열려 있어야 합니다.</p>
+
+<h2 id="sec-6">확인한 환경</h2>
+<div class="ok">소스를 PowerBuilder 2022 R3 (빌드 3487)로 컴파일해, 데모가 만든 JSON 이 기준 예시와 같고 개발 서버 왕복과 결과 화면이 열리는 것을 확인했습니다.</div>
+<p>PowerBuilder 2021 에서는 아직 확인하지 못했습니다. 2021 에 있는 내장 객체(<code>HTTPClient</code> · <code>JSONGenerator</code> · <code>JSONParser</code>)만 썼습니다. 가져오기나 컴파일에서 오류가 나면 오류 문구를 알려 주십시오.</p>
+
+<footer>연동과 관련해 궁금하신 점은 연동 담당자에게 회신해 주시기 바랍니다.</footer>
+</div></body>
+</html>
